@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# 검사를 통과해야만 커밋할 수 있다. 사람도, 에이전트도.
+# 활성화: git config core.hooksPath .githooks
+exec ./scripts/check.sh
