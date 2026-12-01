@@ -77,7 +77,7 @@ def test_empty_parts_are_omitted(tmp_path: Path, capsys: pytest.CaptureFixture[s
     assert [h[0] for h in headings(md)] == ["파워트레인"]
 
 
-def test_requirement_without_target_is_unclassified_with_rule_basis(
+def test_requirement_without_target_is_unclassified_when_llm_unavailable(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     sor = tmp_path / "sor.md"
@@ -88,7 +88,7 @@ def test_requirement_without_target_is_unclassified_with_rule_basis(
     assert headings(md) == [("미분류", 1, 1)]
     m = GROUP_LINE.match(next(li for li in md.splitlines() if li.startswith("- [")))
     assert m
-    assert m.group(4).startswith("규칙")
+    assert m.group(4) == "LLM 사용 불가"
 
 
 def test_requirement_text_only_with_verbose(capsys: pytest.CaptureFixture[str]) -> None:

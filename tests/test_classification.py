@@ -96,9 +96,11 @@ def test_unknown_targets_each_form_own_unclassified_group(
     items = run_json(capsys, sor)
 
     assert [(i["group"], i["part"], i["target"], i["basis"]) for i in items] == [
-        ("G-1", "미분류", None, "대상 없음"),
-        ("G-2", "미분류", None, "대상 없음"),
+        ("G-1", "미분류", None, "LLM 사용 불가"),
+        ("G-2", "미분류", None, "LLM 사용 불가"),
     ]
+    rule_only = classify(segment(sor.read_text(encoding="utf-8")), load_dictionary())
+    assert [c.basis for c in rule_only] == ["대상 없음", "대상 없음"]
 
 
 def test_output_is_deterministic() -> None:

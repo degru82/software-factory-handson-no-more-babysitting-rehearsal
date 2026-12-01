@@ -6,7 +6,9 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
+from sor import llm_gateway
 from sor.classification import classify, load_dictionary
+from sor.llm_complement import complement
 from sor.markdown import render
 from sor.segmentation import segment
 
@@ -35,7 +37,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"sor: 요구사항을 찾지 못했습니다: {path}", file=sys.stderr)
         return 1
 
-    classified = classify(requirements, load_dictionary())
+    classified = complement(classify(requirements, load_dictionary()), llm_gateway.get())
     if args.json:
         items = [asdict(c) for c in classified]
         print(json.dumps(items, ensure_ascii=False, indent=2))
