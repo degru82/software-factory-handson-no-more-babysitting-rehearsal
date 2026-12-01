@@ -3,8 +3,10 @@
 import argparse
 import json
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
+from sor.classification import classify, load_dictionary
 from sor.segmentation import segment
 
 
@@ -29,7 +31,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"sor: 요구사항을 찾지 못했습니다: {path}", file=sys.stderr)
         return 1
 
-    items = [{"id": r.id, "text": r.text, "group": None, "part": None} for r in requirements]
+    items = [asdict(c) for c in classify(requirements, load_dictionary())]
     print(json.dumps(items, ensure_ascii=False, indent=2))
     return 0
 
