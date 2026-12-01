@@ -31,3 +31,24 @@ files = ["src", "evals"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.importlinter]
+root_package = "sor"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+# ADR-0002: LLM과 통신하는 모듈은 llm_gateway 하나뿐이다.
+name = "LLM SDK·HTTP 클라이언트는 llm_gateway만 import한다"
+type = "forbidden"
+source_modules = ["sor"]
+forbidden_modules = [
+    "urllib",
+    "http",
+    "socket",
+    "requests",
+    "httpx",
+    "aiohttp",
+    "anthropic",
+    "openai",
+]
+ignore_imports = ["sor.llm_gateway -> urllib"]

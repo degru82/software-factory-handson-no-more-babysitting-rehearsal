@@ -27,12 +27,9 @@ def test_sor_a_yields_27_requirements_in_document_order(
     assert len(ids) == 27
     assert ids[:7] == ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "3.1"]
     assert ids[-1] == "6.3"
-    assert items[0] == {
-        "id": "2.1",
-        "text": "구동 모터의 최대 출력은 160kW 이상이어야 한다.",
-        "group": None,
-        "part": None,
-    }
+    assert {"id", "text", "group", "part"} <= items[0].keys()
+    assert items[0]["id"] == "2.1"
+    assert items[0]["text"] == "구동 모터의 최대 출력은 160kW 이상이어야 한다."
 
 
 def test_header_section_titles_and_comments_are_not_requirements(

@@ -1,0 +1,88 @@
+# 대상 사전. 위에 있을수록 우선순위가 높다(처음 매칭된 대상이 이긴다).
+# 구체적인 대상을 일반적인 대상(구동 모터, 인버터, 서브프레임)보다 위에 둔다.
+# part: 전장 / 샤시 / 파워트레인 / 바디 / 미분류
+
+[[target]]
+name = "HVIL"
+keywords = ["HVIL"]
+part = "전장"
+
+[[target]]
+name = "커넥터"
+keywords = ["커넥터"]
+part = "전장"
+
+[[target]]
+name = "저전압 하네스"
+keywords = ["하네스"]
+part = "전장"
+
+[[target]]
+name = "CAN 통신"
+keywords = ["CAN"]
+part = "전장"
+
+[[target]]
+name = "모터 온도 센서"
+keywords = ["온도 센서"]
+part = "전장"
+
+[[target]]
+name = "인버터 냉각"
+keywords = ["냉각"]
+part = "파워트레인"
+
+[[target]]
+name = "마운팅 부싱"
+keywords = ["부싱"]
+part = "샤시"
+
+[[target]]
+name = "차체 실링"
+keywords = ["실링"]
+part = "바디"
+
+[[target]]
+name = "도장 내식성"
+keywords = ["도장", "염수"]
+part = "바디"
+
+[[target]]
+name = "차체 체결·마운팅"
+keywords = ["체결", "마운팅"]
+part = "바디"
+
+[[target]]
+name = "서스펜션 장착점"
+keywords = ["로어암", "스태빌라이저"]
+part = "샤시"
+
+[[target]]
+name = "구동 모터"
+keywords = ["구동 모터"]
+part = "파워트레인"
+
+[[target]]
+name = "감속기"
+keywords = ["감속기"]
+part = "파워트레인"
+
+[[target]]
+name = "인버터"
+keywords = ["인버터"]
+part = "파워트레인"
+
+[[target]]
+name = "서브프레임"
+keywords = ["서브프레임"]
+part = "샤시"
+
+[[target]]
+name = "문서 제출·변경 통보"
+keywords = ["PPAP", "문서", "설계 변경", "통보"]
+part = "미분류"
+
+[[target]]
+name = "추적성"
+keywords = ["추적", "LOT"]
+part = "미분류"
